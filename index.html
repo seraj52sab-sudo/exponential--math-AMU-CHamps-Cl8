@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integral School - Exponents Class 8 Test</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .header-container {
+            background: linear-gradient(90deg, #1a2980, #26d0ce);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 5px solid #ffdd40;
+        }
+        .header-container h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header-container h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #ffdd40;
+        }
+        .header-container h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 50px;
+        }
+        .contact-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 15px;
+            display: inline-block;
+        }
+        .contact-box div {
+            margin: 8px 0;
+            font-size: 1.1rem;
+        }
+        .timer-box {
+            background: #ff4757;
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 20px auto;
+            width: 200px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.5);
+        }
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .question {
+            background: #f8f9fa;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            border-left: 6px solid #1a2980;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .question p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #1a2980;
+        }
+        .options label {
+            display: block;
+            background: #eef2ff;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        .options label:hover {
+            background: #dbe4ff;
+            border-color: #1a2980;
+        }
+        .options input {
+            margin-right: 15px;
+            transform: scale(1.3);
+        }
+        .submit-btn {
+            background: linear-gradient(90deg, #1a2980, #26d0ce);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            display: block;
+            margin: 40px auto;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(38, 208, 206, 0.4);
+        }
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(38, 208, 206, 0.6);
+        }
+        .user-info {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .user-info h2 {
+            color: #1a2980;
+            margin-bottom: 25px;
+        }
+        .user-info input {
+            width: 80%;
+            max-width: 400px;
+            padding: 15px;
+            margin: 15px auto;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            display: block;
+        }
+        .score-card {
+            display: none;
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            color: white;
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            margin: 30px auto;
+            max-width: 700px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .score-card h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ffdd40;
+        }
+        .score-card .score {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: white;
+        }
+        .score-card .percentage {
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+        .feedback {
+            font-size: 1.2rem;
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+        }
+        .incorrect-list {
+            background: #fff5f5;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px auto;
+            max-width: 800px;
+            border-left: 6px solid #ff4757;
+        }
+        .incorrect-list h3 {
+            color: #ff4757;
+            margin-bottom: 20px;
+        }
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 25px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s;
+        }
+        .whatsapp-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(37, 211, 102, 0.6);
+        }
+        .whatsapp-btn img {
+            width: 28px;
+            height: 28px;
+        }
+        .answer-key {
+            display: none;
+            background: #f1f8ff;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 2px dashed #1a2980;
+        }
+        .answer-key h3 {
+            color: #1a2980;
+            margin-bottom: 20px;
+        }
+        .key-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .key-table td, .key-table th {
+            border: 1px solid #b2d4ff;
+            padding: 12px;
+            text-align: center;
+        }
+        @media (max-width: 768px) {
+            .header-container h1 { font-size: 2rem; }
+            .question { padding: 20px; }
+            .form-container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-container">
+        <h1>INTEGRAL SCHOOL PAHLAM</h1>
+        <h2>SB PUR SAHARSA (Bihar's Largest School)</h2>
+        <h3>AMU CHAMPS for Class 9th</h3>
+        <h3>Chapter: Exponents (Class 8)</h3>
+        <h3>Teacher: Md Seraj Ahmad</h3>
+        <div class="contact-box">
+            <div>📧 Email: seraj52.sab@gmail.com</div>
+            <div>📱 Mobile: 9576739852</div>
+        </div>
+    </div>
+
+    <div class="timer-box" id="timer">
+        01:00:00
+    </div>
+
+    <form id="examForm" class="form-container">
+        <!-- Question 1 -->
+        <div class="question">
+            <p>1. Find the value of the given expression: \(\left(\dfrac{5}{9}\right)^{(-2)} \times \left(\dfrac{3}{5}\right)^{(-2)} \times \left(\dfrac{3}{5}\right)^{(0)}\)</p>
+            <div class="options">
+                <label><input type="radio" name="q1" value="a"> (a) 10</label>
+                <label><input type="radio" name="q1" value="b"> (b) 9</label>
+                <label><input type="radio" name="q1" value="c"> (c) 20</label>
+                <label><input type="radio" name="q1" value="d"> (d) 30</label>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question">
+            <p>2. Simplify: \(x^{2}y^{2} \times x^{5}y^{3}\)</p>
+            <div class="options">
+                <label><input type="radio" name="q2" value="a"> (a) \(x^{7}y^{5}\)</label>
+                <label><input type="radio" name="q2" value="b"> (b) \(x^{7}y^{7}\)</label>
+                <label><input type="radio" name="q2" value="c"> (c) \(x^{5}y^{5}\)</label>
+                <label><input type="radio" name="q2" value="d"> (d) \(x^{5}y^{7}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question">
+            <p>3. The value of the expression \(\dfrac{4^{-5} \times 10^{6} \times 625}{4^{-8} \times 4^{2}}\) is given by</p>
+            <div class="options">
+                <label><input type="radio" name="q3" value="a"> (a) \(2.5 \times 10^{9}\)</label>
+                <label><input type="radio" name="q3" value="b"> (b) \(3.5 \times 10^{5}\)</label>
+                <label><input type="radio" name="q3" value="c"> (c) \(4.5 \times 10^{5}\)</label>
+                <label><input type="radio" name="q3" value="d"> (d) \(5.5 \times 10^{5}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question">
+            <p>4. Find the value of \(m\) in the expression \(\dfrac{(16)^{2m+1}(64)^{5}}{(256)^{2} \times 4} = (256)^{3m}\)</p>
+            <div class="options">
+                <label><input type="radio" name="q4" value="a"> (a) 1</label>
+                <label><input type="radio" name="q4" value="b"> (b) 0</label>
+                <label><input type="radio" name="q4" value="c"> (c) 4</label>
+                <label><input type="radio" name="q4" value="d"> (d) 5</label>
+            </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question">
+            <p>5. The value of \(\dfrac{1}{2}\left[\dfrac{-7}{4} + \dfrac{5}{3} + \dfrac{-5}{6} + \dfrac{1}{3} + \dfrac{-1}{2}\right] + \dfrac{1}{3}\left[\dfrac{-12}{5} + \dfrac{-7}{20} + \dfrac{3}{14} + \dfrac{1}{7} + \dfrac{-1}{10}\right]\) is</p>
+            <div class="options">
+                <label><input type="radio" name="q5" value="a"> (a) \(\dfrac{1153}{840}\)</label>
+                <label><input type="radio" name="q5" value="b"> (b) \(\dfrac{128}{105}\)</label>
+                <label><input type="radio" name="q5" value="c"> (c) \(\dfrac{128}{105}\)</label>
+                <label><input type="radio" name="q5" value="d"> (d) \(\dfrac{-125}{256}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question">
+            <p>6. Evaluate \(\left[\left(\sqrt{\dfrac{2}{3}}\right)^{2} - \sqrt[3]{\dfrac{8}{27}}\right]^{1000}\)</p>
+            <div class="options">
+                <label><input type="radio" name="q6" value="a"> (a) 0</label>
+                <label><input type="radio" name="q6" value="b"> (b) 1</label>
+                <label><input type="radio" name="q6" value="c"> (c) 2</label>
+                <label><input type="radio" name="q6" value="d"> (d) -1</label>
+            </div>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="question">
+            <p>7. Simplify \(\left(5an^{-2}\right)^{-1}\)</p>
+            <div class="options">
+                <label><input type="radio" name="q7" value="a"> (a) \(\dfrac{n^{2}}{5a}\)</label>
+                <label><input type="radio" name="q7" value="b"> (b) \(\dfrac{n}{5a}\)</label>
+                <label><input type="radio" name="q7" value="c"> (c) \(\dfrac{n^{3}}{5a}\)</label>
+                <label><input type="radio" name="q7" value="d"> (d) \(\dfrac{n^{4}}{5a}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="question">
+            <p>8. Simplify \(\left(\dfrac{a^{-2}}{b^{-2}}\right)^{-3}\left(\dfrac{a^{-3}}{b^{-5}}\right)\)</p>
+            <div class="options">
+                <label><input type="radio" name="q8" value="a"> (a) \(\dfrac{1}{b^{2}}\)</label>
+                <label><input type="radio" name="q8" value="b"> (b) \(\dfrac{a^{3}}{b^{11}}\)</label>
+                <label><input type="radio" name="q8" value="c"> (c) \(\dfrac{a}{b}\)</label>
+                <label><input type="radio" name="q8" value="d"> (d) \(\dfrac{a^{2}}{b^{3}}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="question">
+            <p>9. Simplify \(-(3)^{3} - (-3)^{2} + (-2)^{2}\)</p>
+            <div class="options">
+                <label><input type="radio" name="q9" value="a"> (a) -31</label>
+                <label><input type="radio" name="q9" value="b"> (b) -21</label>
+                <label><input type="radio" name="q9" value="c"> (c) -32</label>
+                <label><input type="radio" name="q9" value="d"> (d) -33</label>
+            </div>
+        </div>
+
+        <!-- Question 10 -->
+        <div class="question">
+            <p>10. Find the value of \(\mathbf{x}\) such that \(\left(\dfrac{64}{125}\right)^2\left(\dfrac{4}{5}\right)^4\left(\dfrac{16}{25}\right)^{2x + 1} = \left(\dfrac{256}{625}\right)^{3x}\)</p>
+            <div class="options">
+                <label><input type="radio" name="q10" value="a"> (a) \(\dfrac{3}{2}\)</label>
+                <label><input type="radio" name="q10" value="b"> (b) \(\dfrac{2}{3}\)</label>
+                <label><input type="radio" name="q10" value="c"> (c) \(\dfrac{1}{3}\)</label>
+                <label><input type="radio" name="q10" value="d"> (d) \(\dfrac{1}{2}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 11 -->
+        <div class="question">
+            <p>11. By what number \(\left(\dfrac{4}{5}\right)^{-5}\) must be multiplied so that the result is \(\dfrac{16}{9}\)?</p>
+            <div class="options">
+                <label><input type="radio" name="q11" value="a"> (a) \(\dfrac{3}{2}\)</label>
+                <label><input type="radio" name="q11" value="b"> (b) \(\left(\dfrac{4}{3}\right)^7\)</label>
+                <label><input type="radio" name="q11" value="c"> (c) \(\dfrac{1}{3}\)</label>
+                <label><input type="radio" name="q11" value="d"> (d) \(\dfrac{1}{2}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 12 -->
+        <div class="question">
+            <p>12. The scientific notation of 165000000000000 is given by</p>
+            <div class="options">
+                <label><input type="radio" name="q12" value="a"> (a) \(16.5 \times 10^{13}\)</label>
+                <label><input type="radio" name="q12" value="b"> (b) \(165 \times 10^{12}\)</label>
+                <label><input type="radio" name="q12" value="c"> (c) \(1650 \times 10^{11}\)</label>
+                <label><input type="radio" name="q12" value="d"> (d) \(1.65 \times 10^{14}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 13 -->
+        <div class="question">
+            <p>13. \(\dfrac{8^{-1} \times 5^{3}}{2^{-4}} =\)</p>
+            <div class="options">
+                <label><input type="radio" name="q13" value="a"> (a) 250</label>
+                <label><input type="radio" name="q13" value="b"> (b) 325</label>
+                <label><input type="radio" name="q13" value="c"> (c) 125</label>
+                <label><input type="radio" name="q13" value="d"> (d) 100</label>
+            </div>
+        </div>
+
+        <!-- Question 14 -->
+        <div class="question">
+            <p>14. Find \(\mathbf{x}\) so that \(\left(\dfrac{5}{3}\right)^{-5} \times \left(\dfrac{5}{3}\right)^{-11} = \left(\dfrac{5}{3}\right)^{8x}\)</p>
+            <div class="options">
+                <label><input type="radio" name="q14" value="a"> (a) -4</label>
+                <label><input type="radio" name="q14" value="b"> (b) -2</label>
+                <label><input type="radio" name="q14" value="c"> (c) -6</label>
+                <label><input type="radio" name="q14" value="d"> (d) -8</label>
+            </div>
+        </div>
+
+        <!-- Question 15 -->
+        <div class="question">
+            <p>15. If \(x = \left(\dfrac{3}{2}\right)^2 \times \left(\dfrac{2}{3}\right)^{-4}\) then value of \(\mathbf{x}^2\) is</p>
+            <div class="options">
+                <label><input type="radio" name="q15" value="a"> (a) \(\left(\dfrac{2}{3}\right)^{11}\)</label>
+                <label><input type="radio" name="q15" value="b"> (b) \(\left(\dfrac{2}{3}\right)^{12}\)</label>
+                <label><input type="radio" name="q15" value="c"> (c) \(\left(\dfrac{2}{3}\right)^7\)</label>
+                <label><input type="radio" name="q15" value="d"> (d) \(\left(\dfrac{2}{3}\right)^3\)</label>
+            </div>
+        </div>
+
+        <!-- Question 16 -->
+        <div class="question">
+            <p>16. The value of \(\left[\left(\sqrt[3]{x^2}\right)^{n/2}\right]^2\)</p>
+            <div class="options">
+                <label><input type="radio" name="q16" value="a"> (a) 0</label>
+                <label><input type="radio" name="q16" value="b"> (b) \(x^2\)</label>
+                <label><input type="radio" name="q16" value="c"> (c) \(x\)</label>
+                <label><input type="radio" name="q16" value="d"> (d) \(1 / x\)</label>
+            </div>
+        </div>
+
+        <!-- Question 17 -->
+        <div class="question">
+            <p>17. The exponential form of \(\sqrt{\sqrt{2} \times \sqrt{5}}\) is</p>
+            <div class="options">
+                <label><input type="radio" name="q17" value="a"> (a) \((10)^{1/2}\)</label>
+                <label><input type="radio" name="q17" value="b"> (b) \(10^{1/4}\)</label>
+                <label><input type="radio" name="q17" value="c"> (c) 10</label>
+                <label><input type="radio" name="q17" value="d"> (d) \(10^{1/6}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 18 -->
+        <div class="question">
+            <p>18. The product of \(\sqrt[3]{2} \times \sqrt[4]{3}\) is given</p>
+            <div class="options">
+                <label><input type="radio" name="q18" value="a"> (a) \(\sqrt{10}\)</label>
+                <label><input type="radio" name="q18" value="b"> (b) 1</label>
+                <label><input type="radio" name="q18" value="c"> (c) \(\sqrt[12]{432}\)</label>
+                <label><input type="radio" name="q18" value="d"> (d) \(\sqrt{201}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 19 -->
+        <div class="question">
+            <p>19. If \(3^{-x} = 3000\), then find \(10^3 \times 3^{(2x + 3)}\)</p>
+            <div class="options">
+                <label><input type="radio" name="q19" value="a"> (a) \(3 \times 10^{-3}\)</label>
+                <label><input type="radio" name="q19" value="b"> (b) \(27 \times 10^{-3}\)</label>
+                <label><input type="radio" name="q19" value="c"> (c) \(9 \times 10^{-3}\)</label>
+                <label><input type="radio" name="q19" value="d"> (d) 3000</label>
+            </div>
+        </div>
+
+        <!-- Question 20 -->
+        <div class="question">
+            <p>20. \(\left(\dfrac{a^x}{a^y}\right)^x \times \left(\dfrac{a^y}{a^z}\right)^x \times \left(\dfrac{a^z}{a^x}\right)^y = \underline{\hspace{2cm}}\). (\(a \neq 0\) and \(a \neq 1\))</p>
+            <div class="options">
+                <label><input type="radio" name="q20" value="a"> (a) 1</label>
+                <label><input type="radio" name="q20" value="b"> (b) 0</label>
+                <label><input type="radio" name="q20" value="c"> (c) \(a^{x \times y z}\)</label>
+                <label><input type="radio" name="q20" value="d"> (d) \(a^{x y + y z + z x}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 21 -->
+        <div class="question">
+            <p>21. \(\left(\dfrac{a}{b}\right)^{x + y + z} + \left[\left(\sqrt{\dfrac{a}{b}}\right)^{-x} \times \left(\sqrt{\dfrac{a}{b}}\right)^{-y} \times \left(\sqrt{\dfrac{a}{b}}\right)^{-z}\right] =\)</p>
+            <div class="options">
+                <label><input type="radio" name="q21" value="a"> (a) \(\left[a^3 / b^3\right]^{x + y + z}\)</label>
+                <label><input type="radio" name="q21" value="b"> (b) \(\left[a^{2} / b^{2}\right]^{x + y + z}\)</label>
+                <label><input type="radio" name="q21" value="c"> (c) \([a / b]^{(x + y + z) / 2}\)</label>
+                <label><input type="radio" name="q21" value="d"> (d) \([a / b]^{3(x + y + z) / 2}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 22 -->
+        <div class="question">
+            <p>22. If \((\mathbf{x} + \mathbf{y})^3 = 1331\) and \((\mathbf{x} - \mathbf{y})^3 = 243\), then find \(\mathbf{x}^2 - \mathbf{y}^2\).</p>
+            <div class="options">
+                <label><input type="radio" name="q22" value="a"> (a) 33</label>
+                <label><input type="radio" name="q22" value="b"> (b) 22</label>
+                <label><input type="radio" name="q22" value="c"> (c) 11</label>
+                <label><input type="radio" name="q22" value="d"> (d) 44</label>
+            </div>
+        </div>
+
+        <!-- Question 23 -->
+        <div class="question">
+            <p>23. If \(\mathbf{xyz} = \mathbf{0}\), then find the value of \((a^x)^{zy} + (a^y)^{zx} + (a^z)^{xy}\)</p>
+            <div class="options">
+                <label><input type="radio" name="q23" value="a"> (a) 3</label>
+                <label><input type="radio" name="q23" value="b"> (b) 2</label>
+                <label><input type="radio" name="q23" value="c"> (c) 1</label>
+                <label><input type="radio" name="q23" value="d"> (d) 0</label>
+            </div>
+        </div>
+
+        <!-- Question 24 -->
+        <div class="question">
+            <p>24. If \(2^{2n - 3} = 2048\), then \((4n + 3n^2) =\)</p>
+            <div class="options">
+                <label><input type="radio" name="q24" value="a"> (a) 175</label>
+                <label><input type="radio" name="q24" value="b"> (b) 25</label>
+                <label><input type="radio" name="q24" value="c"> (c) 125</label>
+                <label><input type="radio" name="q24" value="d"> (d) 75</label>
+            </div>
+        </div>
+
+        <!-- Question 25 -->
+        <div class="question">
+            <p>25. Find the value of \(\dfrac{1}{1 + x^{a - b}} + \dfrac{1}{1 + x^{b - a}}\)</p>
+            <div class="options">
+                <label><input type="radio" name="q25" value="a"> (a) 0</label>
+                <label><input type="radio" name="q25" value="b"> (b) -1</label>
+                <label><input type="radio" name="q25" value="c"> (c) 1</label>
+                <label><input type="radio" name="q25" value="d"> (d) \(x^{a + b}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 26 -->
+        <div class="question">
+            <p>26. If \(2^{2x - y} = 32\) and \(2^{x + y} = 16\) then find \(\mathbf{x}^2 + \mathbf{y}^2\) is equal to</p>
+            <div class="options">
+                <label><input type="radio" name="q26" value="a"> (a) 9</label>
+                <label><input type="radio" name="q26" value="b"> (b) 10</label>
+                <label><input type="radio" name="q26" value="c"> (c) 11</label>
+                <label><input type="radio" name="q26" value="d"> (d) 13</label>
+            </div>
+        </div>
+
+        <!-- Question 27 -->
+        <div class="question">
+            <p>27. \((-9)^{3} \div (-9)^{8}\) is equal to</p>
+            <div class="options">
+                <label><input type="radio" name="q27" value="a"> (a) \((9)^{5}\)</label>
+                <label><input type="radio" name="q27" value="b"> (b) \((9)^{-5}\)</label>
+                <label><input type="radio" name="q27" value="c"> (c) \((-9)^{5}\)</label>
+                <label><input type="radio" name="q27" value="d"> (d) \((-9)^{-5}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 28 -->
+        <div class="question">
+            <p>28. For any two non-zero rational numbers \(x\) and \(y, x^4 \div y^4\) is equal to</p>
+            <div class="options">
+                <label><input type="radio" name="q28" value="a"> (a) \((x\div y)^{0}\)</label>
+                <label><input type="radio" name="q28" value="b"> (b) \((x\div y)^{1}\)</label>
+                <label><input type="radio" name="q28" value="c"> (c) \((x\div y)^4\)</label>
+                <label><input type="radio" name="q28" value="d"> (d) \((x\div y)^{8}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 29 -->
+        <div class="question">
+            <p>29. \(\left[\left(\dfrac{2}{13}\right)^{-6} + \left(\dfrac{2}{13}\right)^3\right]^3 \times \left(\dfrac{2}{13}\right)^{-9}\)</p>
+            <div class="options">
+                <label><input type="radio" name="q29" value="a"> (a) \(\left(\dfrac{2}{13}\right)^{36}\)</label>
+                <label><input type="radio" name="q29" value="b"> (b) \(\left(\dfrac{2}{13}\right)^{-36}\)</label>
+                <label><input type="radio" name="q29" value="c"> (c) \(\left(\dfrac{2}{13}\right)^{-36}\)</label>
+                <label><input type="radio" name="q29" value="d"> (d) \(\left(\dfrac{2}{13}\right)^{-36}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 30 -->
+        <div class="question">
+            <p>30. Find the value of \(n\) if \(\dfrac{2^n \times 2^6}{2^{-3}} = 2^{18}\)</p>
+            <div class="options">
+                <label><input type="radio" name="q30" value="a"> (a) 7</label>
+                <label><input type="radio" name="q30" value="b"> (b) 8</label>
+                <label><input type="radio" name="q30" value="c"> (c) 9</label>
+                <label><input type="radio" name="q30" value="d"> (d) 10</label>
+            </div>
+        </div>
+
+        <!-- Question 31 -->
+        <div class="question">
+            <p>31. Solve \(81^{2x} = (729)^2\)</p>
+            <div class="options">
+                <label><input type="radio" name="q31" value="a"> (a) \(x = \dfrac{3}{4}\)</label>
+                <label><input type="radio" name="q31" value="b"> (b) \(x = \dfrac{2}{3}\)</label>
+                <label><input type="radio" name="q31" value="c"> (c) \(x = \dfrac{5}{6}\)</label>
+                <label><input type="radio" name="q31" value="d"> (d) \(x = \dfrac{3}{2}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 32 -->
+        <div class="question">
+            <p>32. Which of the following has the same value of \(3^6 \times (3^{-2})^2 \times (2^3)^2 \times (2^{-2})^3\)</p>
+            <div class="options">
+                <label><input type="radio" name="q32" value="a"> (a) \(9^{-}\)</label>
+                <label><input type="radio" name="q32" value="b"> (b) 9</label>
+                <label><input type="radio" name="q32" value="c"> (c) \(9^{2}\)</label>
+                <label><input type="radio" name="q32" value="d"> (d) \(9^{3}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 33 -->
+        <div class="question">
+            <p>33. The value of \(x\) so that \(\left(\dfrac{2}{7}\right)^4 \cdot \left(\dfrac{2}{7}\right)^3 = \left(\dfrac{2}{7}\right)^{4x - 1}\) is</p>
+            <div class="options">
+                <label><input type="radio" name="q33" value="a"> (a) 1</label>
+                <label><input type="radio" name="q33" value="b"> (b) 2</label>
+                <label><input type="radio" name="q33" value="c"> (c) 3</label>
+                <label><input type="radio" name="q33" value="d"> (d) 4</label>
+            </div>
+        </div>
+
+        <!-- Question 34 -->
+        <div class="question">
+            <p>34. Avogadro number is written as 602,000,000,000,000,000,000,000. Express this number in standard form.</p>
+            <div class="options">
+                <label><input type="radio" name="q34" value="a"> (a) \(6.02 \times 10^{23}\)</label>
+                <label><input type="radio" name="q34" value="b"> (b) \(6.02 \times 10^{21}\)</label>
+                <label><input type="radio" name="q34" value="c"> (c) \(602.0 \times 10^{21}\)</label>
+                <label><input type="radio" name="q34" value="d"> (d) \(0.602 \times 10^{23}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 35 -->
+        <div class="question">
+            <p>35. What is the simplified form of \(\left(-6xy\right)^6 \div \left(-6xy\right)^2\)?</p>
+            <div class="options">
+                <label><input type="radio" name="q35" value="a"> (a) \(\left(-6xy\right)^6\)</label>
+                <label><input type="radio" name="q35" value="b"> (b) \(\left(-6xy\right)^8\)</label>
+                <label><input type="radio" name="q35" value="c"> (c) \(\left(-6xy\right)\)</label>
+                <label><input type="radio" name="q35" value="d"> (d) \(\left(-6xy\right)^4\)</label>
+            </div>
+        </div>
+
+        <!-- Question 36 -->
+        <div class="question">
+            <p>36. A number in standard form in written as \(6.6 \times 10^{6}\). It can also be written as:</p>
+            <div class="options">
+                <label><input type="radio" name="q36" value="a"> (a) 6666666</label>
+                <label><input type="radio" name="q36" value="b"> (b) 66000</label>
+                <label><input type="radio" name="q36" value="c"> (c) 6600000000</label>
+                <label><input type="radio" name="q36" value="d"> (d) 6600000</label>
+            </div>
+        </div>
+
+        <!-- Question 37 -->
+        <div class="question">
+            <p>37. The speed of light is 300,000,000 ms\(^{-1}\). Express it in standard form.</p>
+            <div class="options">
+                <label><input type="radio" name="q37" value="a"> (a) \(3.0 \times 10^{8} \mathrm{~ms}^{-1}\)</label>
+                <label><input type="radio" name="q37" value="b"> (b) \(3.0 \times 10^{10} \mathrm{~ms}^{-1}\)</label>
+                <label><input type="radio" name="q37" value="c"> (c) \(3.0 \times 10^{6} \mathrm{~ms}^{-1}\)</label>
+                <label><input type="radio" name="q37" value="d"> (d) \(3.0 \times 10^{12} \mathrm{~ms}^{-1}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 38 -->
+        <div class="question">
+            <p>38. Which is greater \(4^{3}\) or \(3^{4}\)?</p>
+            <div class="options">
+                <label><input type="radio" name="q38" value="a"> (a) Both are equal</label>
+                <label><input type="radio" name="q38" value="b"> (b) \(4^{3}\)</label>
+                <label><input type="radio" name="q38" value="c"> (c) \(3^{4}\)</label>
+                <label><input type="radio" name="q38" value="d"> (d) cannot be determined</label>
+            </div>
+        </div>
+
+        <!-- Question 39 -->
+        <div class="question">
+            <p>39. Solve \(\left(4^{5}\right)^{x} = \left(4^{4}\right)^{x} \div 4^{2}\)</p>
+            <div class="options">
+                <label><input type="radio" name="q39" value="a"> (a) \(x = 4\)</label>
+                <label><input type="radio" name="q39" value="b"> (b) \(x = -2\)</label>
+                <label><input type="radio" name="q39" value="c"> (c) \(x = -3\)</label>
+                <label><input type="radio" name="q39" value="d"> (d) \(x = 2\)</label>
+            </div>
+        </div>
+
+        <!-- Question 40 -->
+        <div class="question">
+            <p>40. The value of \(\dfrac{x^{-4} \times y^{-6}}{x^{-16} \times y^{-7}}\)</p>
+            <div class="options">
+                <label><input type="radio" name="q40" value="a"> (a) \(x^{-1} \times y^{-1}\)</label>
+                <label><input type="radio" name="q40" value="b"> (b) \(x^{-1}y^{-1}\)</label>
+                <label><input type="radio" name="q40" value="c"> (c) \(\dfrac{1}{x^{12}y}\)</label>
+                <label><input type="radio" name="q40" value="d"> (d) \(x^{12}y\)</label>
+            </div>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="submitTest()">Submit Test</button>
+    </form>
+
+    <div id="userInfo" class="user-info">
+        <h2>Enter Your Details</h2>
+        <input type="text" id="studentName" placeholder="Enter Your Full Name" required>
+        <input type="tel" id="studentMobile" placeholder="Enter Your Mobile Number" pattern="[0-9]{10}" required>
+        <button type="button" class="submit-btn" onclick="showScore()">Submit Details & View Score</button>
+    </div>
+
+    <div id="scoreCard" class="score-card">
+        <h2>Test Result</h2>
+        <div id="scoreDisplay" class="score">0/40</div>
+        <div id="percentageDisplay" class="percentage">0%</div>
+        <div id="feedback" class="feedback"></div>
+        <button class="whatsapp-btn" onclick="shareOnWhatsApp()">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+            Share Score on WhatsApp
+        </button>
+    </div>
+
+    <div id="incorrectList" class="incorrect-list">
+        <h3>Incorrect Questions List</h3>
+        <div id="incorrectQuestions"></div>
+    </div>
+
+    <div id="answerKey" class="answer-key">
+        <h3>Answer Key</h3>
+        <table class="key-table">
+            <tr><th>Q</th><th>Ans</th><th>Q</th><th>Ans</th><th>Q</th><th>Ans</th><th>Q</th><th>Ans</th></tr>
+            <tr><td>1</td><td>b</td><td>11</td><td>b</td><td>21</td><td>d</td><td>31</td><td>d</td></tr>
+            <tr><td>2</td><td>a</td><td>12</td><td>d</td><td>22</td><td>a</td><td>32</td><td>b</td></tr>
+            <tr><td>3</td><td>a</td><td>13</td><td>a</td><td>23</td><td>a</td><td>33</td><td>b</td></tr>
+            <tr><td>4</td><td>a</td><td>14</td><td>b</td><td>24</td><td>a</td><td>34</td><td>a</td></tr>
+            <tr><td>5</td><td>a</td><td>15</td><td>b</td><td>25</td><td>c</td><td>35</td><td>d</td></tr>
+            <tr><td>6</td><td>a</td><td>16</td><td>d</td><td>26</td><td>b</td><td>36</td><td>d</td></tr>
+            <tr><td>7</td><td>a</td><td>17</td><td>b</td><td>27</td><td>d</td><td>37</td><td>a</td></tr>
+            <tr><td>8</td><td>b</td><td>18</td><td>c</td><td>28</td><td>c</td><td>38</td><td>c</td></tr>
+            <tr><td>9</td><td>c</td><td>19</td><td>a</td><td>29</td><td>d</td><td>39</td><td>b</td></tr>
+            <tr><td>10</td><td>a</td><td>20</td><td>a</td><td>30</td><td>c</td><td>40</td><td>d</td></tr>
+        </table>
+    </div>
+
+    <script>
+        // Timer
+        let timeLeft = 3600; // 1 hour in seconds
+        const timerElement = document.getElementById('timer');
+        function updateTimer() {
+            const hours = Math.floor(timeLeft / 3600);
+            const minutes = Math.floor((timeLeft % 3600) / 60);
+            const seconds = timeLeft % 60;
+            timerElement.textContent = `${hours.toString().padStart(2,'0')}:${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                submitTest();
+            } else {
+                timeLeft--;
+            }
+        }
+        const timerInterval = setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // Answer Key
+        const answerKey = {
+            q1: 'b', q2: 'a', q3: 'a', q4: 'a', q5: 'a',
+            q6: 'a', q7: 'a', q8: 'b', q9: 'c', q10: 'a',
+            q11: 'b', q12: 'd', q13: 'a', q14: 'b', q15: 'b',
+            q16: 'd', q17: 'b', q18: 'c', q19: 'a', q20: 'a',
+            q21: 'd', q22: 'a', q23: 'a', q24: 'a', q25: 'c',
+            q26: 'b', q27: 'd', q28: 'c', q29: 'd', q30: 'c',
+            q31: 'd', q32: 'b', q33: 'b', q34: 'a', q35: 'd',
+            q36: 'd', q37: 'a', q38: 'c', q39: 'b', q40: 'd'
+        };
+
+        function submitTest() {
+            document.getElementById('examForm').style.display = 'none';
+            document.getElementById('userInfo').style.display = 'block';
+            clearInterval(timerInterval);
+        }
+
+        function showScore() {
+            const name = document.getElementById('studentName').value;
+            const mobile = document.getElementById('studentMobile').value;
+            if (!name || !mobile || mobile.length !== 10) {
+                alert('Please enter valid name and 10-digit mobile number.');
+                return;
+            }
+
+            document.getElementById('userInfo').style.display = 'none';
+            
+            let score = 0;
+            let incorrect = [];
+            for (let i = 1; i <= 40; i++) {
+                const q = `q${i}`;
+                const selected = document.querySelector(`input[name="${q}"]:checked`);
+                if (selected && selected.value === answerKey[q]) {
+                    score++;
+                } else if (selected) {
+                    incorrect.push(i);
+                }
+            }
+            const percentage = ((score / 40) * 100).toFixed(1);
+            
+            document.getElementById('scoreDisplay').textContent = `${score}/40`;
+            document.getElementById('percentageDisplay').textContent = `${percentage}%`;
+            
+            let feedback = `Dear ${name}, `;
+            if (percentage >= 90) feedback += "Outstanding! You have mastered exponents.";
+            else if (percentage >= 75) feedback += "Very good! Solid understanding.";
+            else if (percentage >= 60) feedback += "Good effort. Review the incorrect ones.";
+            else feedback += "Needs improvement. Practice more.";
+            feedback += " Teacher Md Seraj Ahmad's feedback: Keep practicing regularly.";
+            document.getElementById('feedback').textContent = feedback;
+            
+            if (incorrect.length > 0) {
+                document.getElementById('incorrectQuestions').innerHTML = 
+                    `<p><strong>Questions:</strong> ${incorrect.join(', ')}</p>`;
+                document.getElementById('incorrectList').style.display = 'block';
+            }
+            
+            document.getElementById('answerKey').style.display = 'block';
+            document.getElementById('scoreCard').style.display = 'block';
+            
+            window.scrollTo(0, 0);
+        }
+
+        function shareOnWhatsApp() {
+            const name = document.getElementById('studentName').value;
+            const score = document.getElementById('scoreDisplay').textContent;
+            const percentage = document.getElementById('percentageDisplay').textContent;
+            const text = `My Score in Integral School Exponents Test:\nName: ${name}\nScore: ${score}\nPercentage: ${percentage}\nTeacher: Md Seraj Ahmad`;
+            const url = `https://wa.me/919576739852?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
